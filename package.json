@@ -1,0 +1,25 @@
+{
+  "name": "maintainer-copilot-action",
+  "version": "0.1.0",
+  "description": "A zero-runtime-dependency GitHub Action that summarizes pull requests, flags test/docs gaps, and optionally uses OpenAI to assist OSS maintainers.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "lint:syntax": "node --check src/index.js && node --check src/review.js && node --check src/report.js && node --check src/config.js && node --check src/github-client.js && node --check src/openai-client.js && node --check src/utils.js",
+    "check": "npm run lint:syntax && npm test"
+  },
+  "keywords": [
+    "github-action",
+    "open-source",
+    "maintainers",
+    "pull-request",
+    "code-review",
+    "openai"
+  ],
+  "author": "OSS Maintainers",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

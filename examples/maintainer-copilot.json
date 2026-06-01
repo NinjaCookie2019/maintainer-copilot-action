@@ -1,0 +1,38 @@
+{
+  "testPatterns": [
+    "**/*.test.js",
+    "**/*.spec.js",
+    "tests/**",
+    "test/**"
+  ],
+  "docPatterns": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/**",
+    "**/*.md"
+  ],
+  "codePatterns": [
+    "src/**",
+    "lib/**",
+    "packages/**",
+    "**/*.js",
+    "**/*.ts",
+    "**/*.py",
+    "**/*.go",
+    "**/*.rs"
+  ],
+  "ignorePatterns": [
+    "dist/**",
+    "build/**",
+    "coverage/**",
+    "**/*.min.js",
+    "**/generated/**"
+  ],
+  "largePullRequest": {
+    "changedFiles": 25,
+    "changedLines": 800
+  },
+  "riskRules": {
+    "enabled": true
+  }
+}

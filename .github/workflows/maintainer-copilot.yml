@@ -1,0 +1,22 @@
+name: Maintainer Copilot
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          post-comment: true
+          use-ai: auto
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}

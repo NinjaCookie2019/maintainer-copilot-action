@@ -1,0 +1,66 @@
+name: "Maintainer Copilot"
+description: "Summarize pull requests, flag missing tests/docs, and optionally run an OpenAI-assisted maintainer review."
+author: "OSS Maintainers"
+branding:
+  icon: "git-pull-request"
+  color: "blue"
+
+inputs:
+  github-token:
+    description: "GitHub token used to read PR files and write/update PR comments."
+    required: false
+    default: "${{ github.token }}"
+  openai-api-key:
+    description: "Optional OpenAI API key. If omitted, the action uses heuristic-only review."
+    required: false
+    default: ""
+  openai-base-url:
+    description: "OpenAI-compatible API base URL."
+    required: false
+    default: "https://api.openai.com/v1"
+  openai-model:
+    description: "OpenAI model used when AI review is enabled."
+    required: false
+    default: "gpt-5.5"
+  use-ai:
+    description: "AI mode: auto, true, or false. auto uses AI only when an API key is provided."
+    required: false
+    default: "auto"
+  post-comment:
+    description: "Whether to create or update a PR comment."
+    required: false
+    default: "true"
+  fail-on:
+    description: "Fail the workflow when at least this severity is found: never, low, medium, high, critical."
+    required: false
+    default: "never"
+  max-diff-chars:
+    description: "Maximum diff characters sent to the AI reviewer."
+    required: false
+    default: "60000"
+  config-file:
+    description: "Path to optional JSON config file, relative to the repository root."
+    required: false
+    default: ".maintainer-copilot.json"
+  include-file-summary:
+    description: "Whether the report should include a changed-file summary."
+    required: false
+    default: "true"
+  comment-header:
+    description: "Stable marker name used to find and update the existing bot comment."
+    required: false
+    default: "maintainer-copilot-action"
+
+outputs:
+  finding-count:
+    description: "Total number of findings."
+  highest-severity:
+    description: "Highest severity detected."
+  risk-score:
+    description: "Numeric risk score computed from findings."
+  ai-used:
+    description: "Whether OpenAI-assisted review was used."
+
+runs:
+  using: "node20"
+  main: "src/index.js"
